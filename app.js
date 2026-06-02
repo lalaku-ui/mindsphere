@@ -180,3 +180,67 @@ return likes[id]||0;
 }
 
 renderPosts();
+
+// JOKE GENERATOR - External API Integration
+let currentJoke = "";
+
+async function getRandomJoke(){
+document.getElementById("jokeText").innerText = "Hazil yuklanyapmiz... 🤔";
+
+try {
+const response = await fetch("https://v2.jokeapi.dev/joke/Any?type=single");
+const data = await response.json();
+
+if(data.joke) {
+currentJoke = data.joke;
+document.getElementById("jokeText").innerText = data.joke;
+localStorage.setItem("lastJoke", data.joke);
+} else if(data.setup && data.delivery) {
+currentJoke = data.setup + " ... " + data.delivery;
+document.getElementById("jokeText").innerText = currentJoke;
+localStorage.setItem("lastJoke", currentJoke);
+}
+} catch(error) {
+document.getElementById("jokeText").innerText = "Hazil yuklab bo'lmadi. Internet ulanishini tekshiring!";
+console.error("Joke API Error:", error);
+}
+}
+
+function shareJoke(){
+if(!currentJoke) {
+alert("Birinchi hazil olish kerak!");
+return;
+}
+
+if(navigator.share) {
+navigator.share({
+title: "MindSphere - Hazil",
+text: currentJoke,
+url: window.location.href
+}).catch(err => console.log("Share error:", err));
+} else {
+alert("Hazil: " + currentJoke);
+}
+}
+
+function likeJoke(){
+let jokeCount = parseInt(localStorage.getItem("jokeCount") || "0");
+jokeCount++;
+localStorage.setItem("jokeCount", jokeCount);
+document.getElementById("jokeLikeCount").innerText = jokeCount;
+alert("Hazil foydali bo'ldi! 😊");
+}
+
+// Sahifa yuklanganda
+window.addEventListener("DOMContentLoaded", () => {
+let lastJoke = localStorage.getItem("lastJoke");
+if(lastJoke) {
+currentJoke = lastJoke;
+document.getElementById("jokeText").innerText = lastJoke;
+} else {
+getRandomJoke();
+}
+
+let jokeCount = localStorage.getItem("jokeCount") || "0";
+document.getElementById("jokeLikeCount").innerText = jokeCount;
+});
