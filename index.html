@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MindSphere</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>🧠 MindSphere</h1>
+<button onclick="toggleTheme()">🌙</button>
+</header>
+
+<nav>
+<button onclick="show('iq')">IQ Test</button>
+<button onclick="show('philosophy')">Falsafa</button>
+<button onclick="show('social')">Tarmoq</button>
+</nav>
+
+<section id="iq">
+<h2>IQ Test</h2>
+<p id="question"></p>
+<div id="answers"></div>
+<p>Ball: <span id="score">0</span></p>
+</section>
+
+<section id="philosophy" class="hidden">
+<h2>Falsafiy analizator</h2>
+<textarea id="thought"
+placeholder="Fikringizni yozing..."></textarea>
+<br>
+<button onclick="analyze()">Tahlil qilish</button>
+<p id="result"></p>
+</section>
+
+<section id="social" class="hidden">
+<h2>Mini Tarmoq</h2>
+
+<input id="postInput"
+placeholder="Nima o'ylayapsiz?">
+
+<button onclick="addPost()">Joylash</button>
+
+<div id="posts"></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
