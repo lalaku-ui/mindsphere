@@ -17,6 +17,7 @@
 <button onclick="show('iq')">IQ Test</button>
 <button onclick="show('philosophy')">Falsafa</button>
 <button onclick="show('social')">Tarmoq</button>
+<button onclick="show('jokes')">😂 Hazil</button>
 </nav>
 
 <section id="iq">
@@ -28,8 +29,7 @@
 
 <section id="philosophy" class="hidden">
 <h2>Falsafiy analizator</h2>
-<textarea id="thought"
-placeholder="Fikringizni yozing..."></textarea>
+<textarea id="thought" placeholder="Fikringizni yozing..."></textarea>
 <br>
 <button onclick="analyze()">Tahlil qilish</button>
 <p id="result"></p>
@@ -38,12 +38,21 @@ placeholder="Fikringizni yozing..."></textarea>
 <section id="social" class="hidden">
 <h2>Mini Tarmoq</h2>
 
-<input id="postInput"
-placeholder="Nima o'ylayapsiz?">
+<input id="postInput" placeholder="Nima o'ylayapsiz?">
 
 <button onclick="addPost()">Joylash</button>
 
 <div id="posts"></div>
+</section>
+
+<section id="jokes" class="hidden">
+<h2>😂 Hazil Generator</h2>
+<p id="jokeText" style="font-size:18px; font-style:italic; background:#1f2937; padding:20px; border-radius:10px; min-height:60px;">Hazil yuklanyapmiz...</p>
+<br>
+<button onclick="getRandomJoke()">Yangi Hazil 🎲</button>
+<button onclick="shareJoke()">Ulashish 📤</button>
+<p id="jokeLikes">❤️ Layklar: <span id="jokeLikeCount">0</span></p>
+<button onclick="likeJoke()">Layk berish ❤️</button>
 </section>
 
 <script src="app.js"></script>
